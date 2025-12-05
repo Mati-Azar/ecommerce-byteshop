@@ -1,68 +1,243 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  margin: 0;
+  background-color: rgb(233, 236, 244);
+}
+
+/* --------------------------------- Header ----------------------------------- */
+
+.header {
+  background-color: rgb(222, 225, 232);
+  padding: 15px 50px 15px 30px;
   display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  position: sticky;
+  top: 0;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.logo-header {
+  width: 18%;
+  height: auto;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.nav-link {
+  color: black;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.active {
+  color: black;
+  font-weight: bold;
+}
+
+.input-header {
+  width: 20%;
+  height: 30px;
+  border-radius: 5px;
+}
+
+/* --------------------------------- Home ----------------------------------- */
+
+.divContainer_Home {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgb(224, 237, 255);
+  padding: 30px;
+  margin-top: 5px;
+}
+.notebook-portada {
+  width: 20%;
+  height: auto;
+  margin: auto;
+}
+
+.auris-portada {
+  width: 11%;
+  height: auto;
+  margin: auto;
+}
+
+.parlante-portada {
+  width: 20%;
+  height: auto;
+  margin: auto;
+}
+
+.h1-Home {
+  margin: 20px 20px 20px 0;
+}
+
+h2 {
+  margin: 20px 20px 20px 30px;
+}
+
+.h2-Home {
+  margin: 20px 20px 20px 0;
+}
+
+h3 {
+  margin-bottom: 20px;
+}
+
+.divContainer_Productos {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------- Productos ----------------------------------- */
+
+.h1-productos {
+  margin: 20px 0 0 30px;
+}
+
+/* --------------------------------- Contacto ----------------------------------- */
+.divContainer_Contacto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "h1 datos"
+    "h2 datos"
+    "formulario datos";
+  justify-content: center;
+  align-items: center;
+}
+
+.h1-Contacto {
+  grid-area: h1;
+  margin: 20px 0 0 30px;
+}
+
+.h2-Contacto {
+  grid-area: h2;
+}
+
+.formulario {
+  grid-area: formulario;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+ul {
+  list-style-type: none;
+}
+li {
+  margin: 20px;
+}
+
+.card-datosDeContacto {
+  grid-area: datos;
+  background-color: rgb(255, 255, 255);
+  width: 300px;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0 20px 0;
+}
+
+.input-contacto {
+  width: 70%;
+  height: 30px;
+  border-radius: 5px;
+}
+
+.input-consulta {
+  width: 70%;
+  height: 100px;
+  border-radius: 5px;
+}
+
+.boton-enviar {
+  background-color: rgb(65, 115, 210);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.boton-enviar:hover {
+  border: solid black 1px;
+}
+
+.notebook-contacto {
+  width: 90%;
+  height: auto;
+  margin-top: 25px;
+}
+/* --------------------------------- Button ----------------------------------- */
+
+.button {
+  background-color: rgb(65, 115, 210);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.button-Comprar {
+  margin-top: 50px;
+}
+
+.button:hover {
+  border: solid black 1px;
+}
+
+/* --------------------------------- Cards ----------------------------------- */
+
+.cards {
+  text-align: center;
+  background-color: rgb(255, 255, 255);
+  width: 300px;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 20px 20px 30px;
+}
+
+.product-img {
+  width: 50%;
+  height: auto;
+}
+
+/* --------------------------------- Footer ----------------------------------- */
+
+footer {
+  background-color: rgb(222, 225, 232);
+  padding: 10px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.img-mediosDePago {
+  width: 12%;
+  height: auto;
+  margin-bottom: 8px;
+}
+
+.parrafo-footer {
+  margin: 10px;
+}
+
+.link-to-contacto {
+  text-decoration: none;
+  color: black;
+  text-transform: uppercase;
+  font-weight: bold;
 }
