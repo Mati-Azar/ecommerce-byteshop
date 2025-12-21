@@ -1,12 +1,14 @@
-import Button from "./Button";
+import { Link } from "react-router-dom";
 
-function Cards(product) {
+function Cards(props) {
   return (
     <div className="cards">
-      <img src={product.img} alt={product.name} className="product-img" />
-      <h2>{product.name}</h2>
-      <h3>Precio: $ {product.precio}</h3>
-      <Button carrito="Agregar al carrito" />
+      <img src={props.imagen} alt={props.nombre} className="product-img" />
+      <h2>{props.nombre}</h2>
+      <h3 className="h3-precio">$ {props.valor}</h3>
+      <Link className="button link-detail " to={`/productos/${props.identificador}`}>
+        Ver mas detalles
+      </Link>
     </div>
   );
 }

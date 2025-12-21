@@ -5,9 +5,10 @@ import parlante from "../../assets/images/parlante-portada.png";
 import { Link } from "react-router-dom";
 import ProductosDestacados from "../widgets/ProductosDestacados";
 
+
 function Home() {
   return (
-    <>
+    <>    
       <div className="divContainer_Home">
         <div>
           <h1 className="h1-Home">Bienvenidos a ByteShop</h1>

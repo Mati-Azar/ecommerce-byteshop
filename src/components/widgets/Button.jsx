@@ -1,8 +1,10 @@
 function Button(props) {
   return (
-    <button className="button">
-      {props.carrito}
+    <button className="button" onClick={props.onClick}>
+      {props.verdetalles}
       {props.productos}
+      {props.volverproductos} 
+      {props.carrito}     
     </button>
   );
 }

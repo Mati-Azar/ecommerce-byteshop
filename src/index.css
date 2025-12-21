@@ -26,6 +26,11 @@ body {
   height: auto;
 }
 
+.img-carrito {
+  width: 30px;
+  height: auto;
+}
+
 nav {
   display: flex;
   justify-content: space-between;
@@ -44,12 +49,6 @@ nav {
   font-weight: bold;
 }
 
-.input-header {
-  width: 20%;
-  height: 30px;
-  border-radius: 5px;
-}
-
 /* --------------------------------- Home ----------------------------------- */
 
 .divContainer_Home {
@@ -59,6 +58,7 @@ nav {
   background-color: rgb(224, 237, 255);
   padding: 30px;
   margin-top: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 .notebook-portada {
   width: 20%;
@@ -107,34 +107,101 @@ h3 {
   margin: 20px 0 0 30px;
 }
 
-/* --------------------------------- Contacto ----------------------------------- */
-.divContainer_Contacto {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto auto;
-  grid-template-areas:
-    "h1 datos"
-    "h2 datos"
-    "formulario datos";
+/* --------------------------------- Detalle de Productos ----------------------------------- */
+.divContainer_Center {
+  display: flex;
   justify-content: center;
   align-items: center;
 }
+.divContainer_ProductDetail {
+  text-align: start;
+  margin: 20px;
+  border-radius: 10px;
+  width: 70%;
+  background-color: white;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto auto auto auto;
+  grid-template-areas:
+    "img h1"
+    "img h2"
+    "img h3p"
+    "img h3d"
+    "img btn";
+
+  justify-content: center;
+  align-items: center;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.detail-img {
+  grid-area: img;
+  width: 60%;
+  height: auto;
+  margin-left: 30px;
+}
+
+.detail-h1 {
+  grid-area: h1;
+}
+.detail-h2 {
+  margin-left: 0;
+  grid-area: h2;
+}
+.detail-h3-precio {
+  color: rgb(65, 115, 210);
+  grid-area: h3p;
+}
+.detail-h4-descripcion {
+  grid-area: h3d;
+  text-align: justify;
+  margin-bottom: 20px;
+}
+.detail-boton {
+  grid-area: btn;
+}
+
+/* --------------------------------- Contacto ----------------------------------- */
+
+.divContainer_Contacto {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.card-FormularioContacto {
+  background-color: rgb(255, 255, 255);
+  width: 600px;
+  border-radius: 10px;
+  padding: 20px 20px 0 20px;
+  margin: 20px;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.card-datosDeContacto {
+  background-color: rgb(255, 255, 255);
+  width: 300px;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0 20px 0;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
 
 .h1-Contacto {
-  grid-area: h1;
   margin: 20px 0 0 30px;
 }
 
 .h2-Contacto {
-  grid-area: h2;
+  margin: 0 0 0 30px;
 }
 
 .formulario {
-  grid-area: formulario;
   padding: 30px;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 20px;
 }
 
 ul {
@@ -142,15 +209,6 @@ ul {
 }
 li {
   margin: 20px;
-}
-
-.card-datosDeContacto {
-  grid-area: datos;
-  background-color: rgb(255, 255, 255);
-  width: 300px;
-  border-radius: 10px;
-  padding: 20px;
-  margin: 20px 0 20px 0;
 }
 
 .input-contacto {
@@ -174,7 +232,7 @@ li {
 }
 
 .boton-enviar:hover {
-  border: solid black 1px;
+  border: solid black 2px;
 }
 
 .notebook-contacto {
@@ -197,7 +255,7 @@ li {
 }
 
 .button:hover {
-  border: solid black 1px;
+  border: solid black 2px;
 }
 
 /* --------------------------------- Cards ----------------------------------- */
@@ -207,13 +265,78 @@ li {
   background-color: rgb(255, 255, 255);
   width: 300px;
   border-radius: 10px;
-  padding: 20px;
+  padding: 20px 20px 30px 20px;
   margin: 20px 20px 20px 30px;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .product-img {
   width: 50%;
   height: auto;
+}
+
+.h3-precio {
+  margin-bottom: 30px;
+  color: rgb(65, 115, 210);
+}
+
+.link-detail {
+  text-decoration: none;
+  font-size: 15px;
+}
+
+/* --------------------------------- PopUp ----------------------------------- */
+
+.popup {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: grid;
+  place-content: center;
+}
+
+.popup__container {
+  background-color: rgb(224, 237, 255);  
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  font-size: 20px;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+/* --------------------------------- Contador ----------------------------------- */
+.contadorContainer {
+  display: flex;
+  align-items: center;
+}
+.inputContador {
+  margin: 20px 20px 20px 5px;
+  border-radius: 5px;
+  height: 35px;
+}
+
+.contadorParrafo {
+  font-weight: bold;
+}
+
+/* --------------------------------- Product Navigator ----------------------------------- */
+.container-select {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  border: none;
+}
+
+.container-select-option {
+  background-color: rgb(224, 237, 255);
+  height: 30px;
+  border-radius: 5px;
+}
+
+.container-select-option:hover {
+  border: solid 2px black;
 }
 
 /* --------------------------------- Footer ----------------------------------- */

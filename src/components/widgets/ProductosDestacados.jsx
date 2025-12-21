@@ -1,27 +1,47 @@
-import { useState } from "react";
-import iphone from "../../assets/images/iphone.png";
-import smartwatch from "../../assets/images/smart-watch.png";
-import joystick from "../../assets/images/joystick.png";
-import Cards from "./Cards";
+import { ObtenerProductos } from "../api/productosApi";
+import Cards from "../widgets/Cards";
+import { useEffect, useState } from "react";
+import PopupCatch from "../widgets/PopupCatch";
 
-function ProductosDestacados() {
-  const [products, setProducts] = useState([
-    { id: 1, name: "Iphone 17 Pro", precio: 2799000, img: iphone },
-    { id: 2, name: "SmartWatch", precio: 75000, img: smartwatch },
-    { id: 3, name: "Joystick Sony Ps5", precio: 150000, img: joystick },
-  ]);
+function Productos() {
+  const [products, setProducts] = useState([]);
+  const [mostrarError, setmostrarError] = useState(false);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const data = await ObtenerProductos();
+        setProducts(data);
+      } catch (error) {
+        setmostrarError(true);
+        setTimeout(() => {
+          setmostrarError(false);
+        }, 2000);
+      }
+    };
+    fetchProducts();
+  }, []);
 
   return (
     <>
-      {products.map((product) => (
-        <Cards
-          key={product.id}
-          name={product.name}
-          precio={product.precio}
-          img={product.img}
-        />
-      ))}
+      <PopupCatch
+        isOpen={mostrarError}
+        onClose={() => setmostrarError(false)}
+      />
+      <div className="divContainer_Productos">
+        {products
+          .filter((product) => product.destacado === true)
+          .map((product) => (
+            <Cards
+              key={product.id}
+              nombre={product.name}
+              valor={product.precio}
+              imagen={product.img}
+              identificador={product.id}
+            />
+          ))}
+      </div>
     </>
   );
 }
-export default ProductosDestacados;
+export default Productos;

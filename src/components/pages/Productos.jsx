@@ -1,34 +1,43 @@
-import ProductosDestacados from "../widgets/ProductosDestacados";
-import notebook from "../../assets/images/notebook-philco.png";
-import auris from "../../assets/images/auris-jbl.png";
-import camara from "../../assets/images/camara-noblex.png";
-import tv from "../../assets/images/tv-samsung.png";
-import xbox from "../../assets/images/x-box.png";
+import { ObtenerProductos } from "../api/productosApi";
 import Cards from "../widgets/Cards";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import ProductNavigator from "../widgets/ProductNavigator";
+import PopupCatch from "../widgets/PopupCatch";
 
 function Productos() {
-  const [products, setProducts] = useState([
-    { id: 1, name: "Tablet Samsung", precio: 420000, img: notebook },
-    { id: 2, name: "Auriculares JBL", precio: 62000, img: auris },
-    { id: 3, name: "Camara Deportiva Noblex", precio: 142000, img: camara },
-    { id: 4, name: "Smart Tv Samsung Qled 4k 65", precio: 2399000, img: tv },
-    { id: 5, name: "Microsoft Xbox 360", precio: 450000, img: xbox },
-  ]);
+  const [products, setProducts] = useState([]);
+  const [mostrarError, setmostrarError] = useState(false);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const data = await ObtenerProductos();
+        setProducts(data);
+      } catch (error) {
+        setmostrarError(true);
+        setTimeout(() => {
+          setmostrarError(false);
+        }, 2000);
+      }
+    };
+    fetchProducts();
+  }, []);
 
   return (
     <>
-      <h1 className="h1-productos">Productos</h1>
+      <PopupCatch isOpen={mostrarError} onClose={() => setmostrarError(false)} />
+      <h1 className="h1-productos">Listado de Productos</h1>
+      <ProductNavigator />
       <div className="divContainer_Productos">
         {products.map((product) => (
           <Cards
             key={product.id}
-            name={product.name}
-            precio={product.precio}
-            img={product.img}
+            nombre={product.name}
+            valor={product.precio}
+            imagen={product.img}
+            identificador={product.id}
           />
         ))}
-        <ProductosDestacados />
       </div>
     </>
   );
