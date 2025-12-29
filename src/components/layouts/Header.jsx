@@ -1,6 +1,6 @@
-import { NavLink, Routes, Route } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import logo from "../../assets/images/logo-tienda.png";
-import carrito from "../../assets/images/carrito-compras.png";
+import CartWidget from "../ui/CartWidget";
 
 function Header() {
   return (
@@ -18,11 +18,7 @@ function Header() {
           Contacto
         </NavLink>
         <NavLink className="nav-link" to="/carrito">
-          <img
-            className="img-carrito"
-            src={carrito}
-            alt="Imagen Carrito de Compras"
-          />
+          <CartWidget />
         </NavLink>
       </nav>
     </header>

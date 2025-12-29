@@ -1,19 +1,33 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { ObtenerUnicoProducto } from "../api/productosApi";
-import PopupCarrito from "../widgets/PopupCarrito";
-import PopupCatch from "../widgets/PopupCatch";
+import PopupCarrito from "../modals/PopupCarrito";
+import PopupCatch from "../modals/PopupCatch";
+import { app } from "../../firebaseConfig";
+import { doc, getDoc, getFirestore } from "firebase/firestore";
+import { useContext } from "react";
+import { CarritoContext } from "../context/CartProvider";
 
 function ProductDetail() {
   const { id } = useParams();
   const [productDetail, setProductDetail] = useState({});
   const [mostrarError, setmostrarError] = useState(false);
+  const { agregarAlCarrito } = useContext(CarritoContext);
+
+  const confirmarCantidad = (cantidad) => {
+    agregarAlCarrito(productDetail, cantidad);
+  };
 
   useEffect(() => {
-    const fetchProduct = async () => {
+    const traerUnicoProducto = async () => {
       try {
-        const data = await ObtenerUnicoProducto(id);
-        setProductDetail(data);
+        const database = getFirestore(app);
+        const productoUnico = doc(database, "productos", id);
+        const resultado = await getDoc(productoUnico);
+
+        setProductDetail({
+          id: resultado.id,
+          ...resultado.data(),
+        });
       } catch (error) {
         setmostrarError(true);
         setTimeout(() => {
@@ -21,8 +35,7 @@ function ProductDetail() {
         }, 2000);
       }
     };
-
-    fetchProduct();
+    traerUnicoProducto();
   }, [id]);
 
   return (
@@ -42,7 +55,11 @@ function ProductDetail() {
           <h2 className="detail-h2">{productDetail.name}</h2>
           <h3 className="detail-h3-precio"> $ {productDetail.precio}</h3>
           <h4 className="detail-h4-descripcion">{productDetail.descripcion}</h4>
-          <PopupCarrito className="detail-boton" nombreProducto={productDetail.name}  />
+          <PopupCarrito
+            className="detail-boton"
+            nombreProducto={productDetail.name}
+            convalidarCantidad={confirmarCantidad}
+          />
         </div>
       </div>
     </>

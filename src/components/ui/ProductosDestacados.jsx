@@ -1,7 +1,8 @@
-import { ObtenerProductos } from "../api/productosApi";
-import Cards from "../widgets/Cards";
+import Cards from "../ui/Cards";
 import { useEffect, useState } from "react";
-import PopupCatch from "../widgets/PopupCatch";
+import PopupCatch from "../modals/PopupCatch";
+import { app } from "../../firebaseConfig";
+import { collection, getDocs, getFirestore } from "firebase/firestore";
 
 function Productos() {
   const [products, setProducts] = useState([]);
@@ -10,8 +11,16 @@ function Productos() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const data = await ObtenerProductos();
-        setProducts(data);
+        const database = getFirestore(app);
+        const productCollection = collection(database, "productos");
+        const resultado = await getDocs(productCollection);
+
+        const resultadoConFormato = resultado.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+
+        setProducts(resultadoConFormato);
       } catch (error) {
         setmostrarError(true);
         setTimeout(() => {
